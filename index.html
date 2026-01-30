@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll Snap • Dark UI</title>
+
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: radial-gradient(circle at top, #1b1f2a, #0b0e14);
+      color: #eaeaf0;
+      overflow: hidden;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    header span {
+      color: #7c9cff;
+    }
+
+    /* ---------- MAIN LAYOUT ---------- */
+    .app {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px;
+    }
+
+    /* ---------- PANELS ---------- */
+    .panel {
+      width: 38%;
+      height: 80%;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel h2 {
+      padding: 16px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ---------- SCROLL AREA ---------- */
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+    }
+    
+    .scroll-snap .scroll-area{
+      scroll-snap-type: y mandatory;
+    }
+
+    .scroll-area::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: #3a3f55;
+      border-radius: 10px;
+    }
+
+    .item {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .scroll-snap .item{
+      scroll-snap-align: center;
+    }
+
+    .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- DIVIDER ---------- */
+    .divider {
+      width: 4px;
+      height: 70%;
+      border-radius: 10px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        #7c9cff,
+        transparent
+      );
+      opacity: 0.7;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .app {
+        flex-direction: column;
+      }
+
+      .panel {
+        width: 100%;
+        height: 40%;
+      }
+
+      .divider {
+        width: 60%;
+        height: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    CSS - <span>Scroll Snap</span>
+  </header>
+
+  <main class="app">
+    <section class="panel">
+      <h2>Normal Scroll</h2>
+      <div class="scroll-area">
+        <div class="item"><img src="https://media1.tenor.com/m/h312Q-pmJAoAAAAC/modi-dance-modi-gi.gif"></div>
+        <div class="item"><img src="https://media1.tenor.com/m/2g6R4YCv3mAAAAAC/swapdex-sdx.gif"></div>
+        <div class="item"><img src="https://media1.tenor.com/m/31044VVA7iMAAAAC/mewing-cat.gif"></div>
+        <div class="item"><img src="https://media1.tenor.com/m/7HYOnFr3-aIAAAAd/sad-sad-monkey.gif"></div>
+        <div class="item"><img src="https://media.tenor.com/Bav2QWeveKgAAAAj/best-banana-cat.gif"></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="panel scroll-snap">
+      <h2>Scroll Snap</h2>
+      <div class="scroll-area">
+        <div class="item"><img src="https://media1.tenor.com/m/h312Q-pmJAoAAAAC/modi-dance-modi-gi.gif"></div>
+        <div class="item"><img src="https://media1.tenor.com/m/2g6R4YCv3mAAAAAC/swapdex-sdx.gif"></div>
+        <div class="item"><img src="https://media1.tenor.com/m/31044VVA7iMAAAAC/mewing-cat.gif"></div>
+        <div class="item"><img src="https://media1.tenor.com/m/7HYOnFr3-aIAAAAd/sad-sad-monkey.gif"></div>
+        <div class="item"><img src="https://media.tenor.com/Bav2QWeveKgAAAAj/best-banana-cat.gif"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
